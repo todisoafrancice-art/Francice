@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="mg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SportStyle Store</title>
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box;}
+    body {font-family:'Segoe UI',Arial,sans-serif; background:#f9f9f9; color:#333;}
+
+    /* Header */
+    header {
+      display:flex; justify-content:space-between; align-items:center;
+      background:linear-gradient(90deg,#111,#444); color:#fff;
+      padding:1rem 2rem; position:sticky; top:0; z-index:1000;
+    }
+    header .logo {font-size:2rem; font-weight:bold; color:#f44336;}
+    nav ul {list-style:none; display:flex;}
+    nav ul li {margin-left:20px;}
+    nav ul li a {color:#fff; text-decoration:none; font-weight:500; transition:color .3s;}
+    nav ul li a:hover {color:#f44336;}
+
+    /* Hero */
+    .hero {
+      text-align:center; padding:6rem 2rem;
+      background:url('sport-bg.jpg') no-repeat center/cover; color:#fff;
+    }
+    .hero h1 {font-size:3.5rem; margin-bottom:1rem; text-shadow:2px 2px 5px #000;}
+    .hero p {font-size:1.3rem; margin-bottom:2rem;}
+    .hero button {
+      padding:12px 25px; background:#f44336; border:none; color:#fff;
+      cursor:pointer; font-size:1rem; border-radius:5px; transition:background .3s;
+    }
+    .hero button:hover {background:#d32f2f;}
+
+    /* Section Titles */
+    .section-title {
+      text-align:center; margin:3rem 0 2rem; font-size:2rem; color:#222; position:relative;
+    }
+    .section-title::after {
+      content:""; display:block; width:80px; height:4px; background:#f44336;
+      margin:.5rem auto; border-radius:2px;
+    }
+
+    /* Products */
+    .products {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px; padding:0 2rem 3rem;
+   
+    }
+    .card {
+      background:#fff; border-radius:10px; box-shadow:0 4px 8px rgba(0,0,0,.1);
+      overflow:hidden; transition:transform .3s;margin-top:20px;background-color:olive;
+      border:2px solid black;
+    }
+    .card:hover {transform:translateY(-5px);}
+    .card img {width:100%; height:200px; object-fit:cover;}
+    .card h3 {margin:1rem; font-size:1.3rem; color:#f44336;}
+    .card p {margin:0 1rem 1rem; font-size:1rem;font-family:cursive;color:white;}
+
+    /* About */
+    .about {
+      background:#fff; padding:3rem 2rem; line-height:1.8;
+    }
+    .about h2 {color:#f44336; margin-bottom:1rem;}
+    .about p {margin-bottom:1rem;}
+
+    /* Contact */
+    .contact {
+      background:#eee; padding:3rem 2rem;
+    }
+    .contact form {
+      max-width:600px; margin:auto; display:flex; flex-direction:column;
+    }
+    .contact input, .contact textarea {
+      margin-bottom:1rem; padding:.8rem; border:1px solid #ccc; border-radius:5px;
+    }
+    .contact button {
+      padding:10px; background:#f44336; color:#fff; border:none; cursor:pointer;
+      border-radius:5px; transition:background .3s;
+    }
+    .contact button:hover {background:#d32f2f;}
+
+    /* Footer */
+    footer {
+      text-align:center; background:#111; color:#fff; padding:1.5rem; margin-top:2rem;border-radius:7px;
+    }
+    footer p {font-size:.9rem;}
+
+    /* Responsive */
+    @media(max-width:768px){
+      header{flex-direction:column;}
+      nav ul{flex-direction:column; margin-top:1rem;}
+      nav ul li{margin:10px 0;}
+      .hero h1{font-size:2.2rem;}
+    }
+    .cv {
+    background:#f3f3f3; 
+    padding:1.5rem; 
+    margin-top:2rem; 
+    border-radius:10px;
+    box-shadow:0 4px 8px rgba(0,0,0,.1);
+    }
+    .cv h3 {
+    color:#f44336; 
+    margin-bottom:1rem; 
+    text-align:center;
+    }
+    .cv-content {
+    display:flex; 
+    align-items:center; 
+    gap:1.5rem; 
+    flex-wrap:wrap;
+    }
+    .cv-photo {
+    width:150px; 
+    height:150px; 
+    object-fit:cover; 
+    border-radius:50%;
+    }
+    .cv-details p {
+    margin:0.3rem 0; 
+    font-size:1rem;
+    }
+    
+    
+    /* Card image responsive */
+    .card img {
+    width: 100%;       
+    height: auto;      
+    max-height: 100px
+    object-fit: cover; 
+    border-bottom: 1px solid #eee;
+    }
+    
+    .fanazavana{
+    border:1px solid blue;
+    padding-top:10px;
+    padding-bottom:10px;
+    margin-left:12px;
+    margin-right:12px;
+    padding-left:12px;
+    border-radius:4px;
+    font-family:Courier new,monospace;
+    background-color:yellow;
+    margin-right:12px;
+    }
+   
+    
+    .stars {
+    margin: 0 1rem;
+    color: gold;
+    font-size:1.2rem;
+    }
+    
+    .whatsapp {
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#25D366;
+    color:white;
+    font-size:24px;
+    padding:15px;
+    border-radius:50%;
+    text-decoration:none;
+    box-shadow:0 4px 8px rgba(0,0,0,0.3);
+    transition:0.3s;
+    }
+    
+    .whatsapp:hover {
+    background:#1ebe5d;
+    }
+    
+    .cart {
+    background:#f44336;
+    padding:8px 12px;
+    border-radius:5px;
+    color:white;
+    font-weight:bold;
+    }
+    
+    titr
+    
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">SportStyle</div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <h1 class="titre" >HO AN'IREO TIA KOTRANA </h1>
+  <h2 class="section-title" id="products">Vokatra Malaza</h2>
+  <p class="fanazavana" >Marihana fa ny entana ato aminay dia mahafam-po sy azo antoka hoan'ny mpividy</p>
+  <section class="products">
+  <!-- Kiraro Sport -->
+  <div class="card">
+  <img src="shoes.jpg" alt="Kiraro Sport">
+  <h3>Kiraro Sport</h3>
+  <p>Vidiny: 150,000 Ar</p>
+  <p>Marika: Nike</p>
+  <div class="stars">⭐⭐⭐⭐☆</div>
+  </div>
+  
+  <!-- Akanjo Sport -->
+  <div class="card">
+  <img src="jersey.jpg" alt="Akanjo Sport">
+  <h3>Akanjo Sport</h3>
+  <p>Vidiny: 120,000 Ar</p>
+  <p>Marika: Adidas</p>
+  <div class="stars">⭐⭐⭐⭐☆</div>
+  </div>
+  
+  <!-- Satroka Sport -->
+  <div class="card">
+  <img src="cap.jpg" alt="Satroka Sport">
+  <h3>kitapo Sport</h3>
+  <p>Vidiny: 50,000 Ar</p>
+  <p>Marika: Puma</p>
+  <div class="stars">⭐⭐⭐⭐☆</div>
+  </div>
+  
+  <!-- Kitapo Sport -->
+  <div class="card">
+  <img src="gab.jpg" alt="Kitapo Sport">
+  <h3>Faoba Sport</h3>
+  <p>Vidiny: 80,000 Ar</p>
+  <p>Marika: Reebok</p>
+  <div class="stars">⭐⭐⭐⭐☆</div>
+  </div>
+  </section>
+
+  <section class="hero" id="home">
+    <h1>Fivarotana Kiraro & Akanjo Sport</h1>
+    <p>Mitondra endrika sy hery vaovao amin’ny fanatanjahantena.</p>
+    <button>Hividy izao</button>
+  </section>
+
+  <h2 class="section-title" id="products">Vokatra Malaza</h2>
+  <section class="products">
+    <div class="card">
+      <img src="chyy.jpg" alt="Kiraro Sport">
+      <h3>Kiraro Sport</h3>
+      <p>Vidiny: 150,000 Ar</p>
+      <div class="stars">⭐⭐⭐⭐☆</
+    </div>
+    
+    
+    <div class="card">
+      <img src="maillot.jpg" alt="Akanjo Sport">
+      <h3>Akanjo Sport</h3>
+      <p>Vidiny: 120,000 Ar</p>
+      <div class="stars">⭐⭐⭐⭐☆</div>
+    </div>
+    
+    
+    <div class="card">
+      <img src="chapot.jpg" alt="Satroka Sport">
+      <h3>Satroka Sport</h3>
+      <p>Vidiny: 50,000 Ar</p>
+      <div class="stars">⭐⭐⭐⭐☆</div>
+    </div>
+    
+    
+    <div class="card">
+      <img src="bag.jpg" alt="Kitapo Sport">
+      <h3>kitapo Sport</h3>
+      <p>Vidiny: 80,000 Ar</p>
+      <div class="stars">⭐⭐⭐⭐☆</div>
+    </div>
+  </section>
+
+    <section class="about" id="about">
+    <h2>Momba anay</h2>
+    <p>SportStyle dia fivarotana manokana amin’ny kiraro sy akanjo sport. Ny tanjonay dia ny hitondra vokatra avo lenta ho an’ny mpanjifa, miaraka amin’ny endrika maoderina sy maharitra.</p>
+    <p>Manome vokatra avy amin’ny marika malaza izahay, ary manome tolotra manokana ho an’ny ekipa sy klioba. Ny fahafaham-ponao no laharam-pahamehanay.</p>
+    
+    <!-- CV Olona 1 -->
+    <div class="cv">
+    <h3>CV -Mon profil</h3>
+    <div class="cv-content">
+    <img src="cv1.jpg" alt="Olona 1" class="cv-photo">
+    <div class="cv-details">
+    <p><strong>Anarana:</strong> Francice Todïsoa</p>
+    <p><strong>Taona nahaterahana:</strong> 24 Mai 2008</p>
+    <p><strong>Fahaiza-manao:</strong> HTML, CSS, JavaScript, Responsive Design</p>
+    <p><strong>Email:</strong> todisoafrancice@gmail.com</p>
+    </div>
+    </div>
+    </div>
+    
+    <!-- CV Olona 2 -->
+    <div class="cv">
+    <h3>CV:Mon profil</h3>
+    <div class="cv-content">
+    <img src="cv2.jpg" alt="Olona 2" class="cv-photo">
+    <div class="cv-details">
+    <p><strong>Anarana:</strong> NAZARA Todisoa Etienne</p>
+    <p><strong>Taona nahaterahana:</strong> 21 septembre 2004</p>
+    <p><strong>Fahaiza-manao:</strong> Marketing, Social Media, Communication</p>
+    <p><strong>Email:</strong> todisoa@gmail.com</p>
+    </div>
+    </div>
+    </div>
+    
+    <!-- CV Olona 3 -->
+    <div class="cv">
+    <h3>CV -Mon Profil</h3>
+    <div class="cv-content">
+    <img src="cv3.jpg" alt="Olona 3" class="cv-photo">
+    <div class="cv-details">
+    <p><strong>Anarana:</strong>NILAINA safidifitia</p>
+    <p><strong>Taona nahaterahana:</strong> 22 octobre 2005</p>
+    <p><strong>Fahaiza-manao:</strong> Design, Photoshop, Illustrator</p>
+    <p><strong>Email:</strong>safidy@gmail.com</p>
+    </div>
+    </div>
+    </div>
+    </section>
+ 
+    
+    <h2 class="section-title">Tolotray</h2>
+    <section class="products">
+    <div class="card">
+    <h3>Livraison</h3>
+    <p>Manatitra manerana an'Antananarivo</p>
+    </div>
+    
+    <div class="card">
+    <h3>Commande rapide</h3>
+    <p>Afaka mi-commander amin'ny WhatsApp</p>
+    </div>
+    
+    <div class="card">
+    <h3>Garantie</h3>
+    <p>Vokatra azo antoka sy maharitra</p>
+    </div>
+    </section>
+    
+
+  <section class="contact" id="contact">
+  <section class="contact" id="contact">
+  <h2 class="section-title">Mifandraisa aminay</h2>
+  <form>
+  <input type="text" placeholder="Anaranao" required>
+  <input type="email" placeholder="Email" required>
+  <textarea rows="5" placeholder="Hafatrao" required></textarea>
+  <button type="submit">Alefa</button>
+  
+  <!-- Input date ho an'ny réservation -->
+  <label for="reservationDate" style="display:block; margin-top:15px; font-weight:bold; color:#f44336;">
+  Fidio ny daty réservation:
+  </label>
+  <input type="date" id="reservationDate" name="reservationDate" min="<?php echo date('Y-m-d'); ?>" required
+  style="padding:.8rem; border-radius:5px; border:1px solid #ccc; width:100%;">
+  </form>
+  </section>
+  
+  
+  <p>Suivez-nous :</p>
+  <p>Facebook | Instagram | WhatsApp</p>
+
+
+
+  <footer>
+    <p>&copy; 2026 SportStyle Store - Kiraro & Akanjo Sport</p>
+  </footer>
+</body>
+<a href="https://wa.me/2616922979" class="whatsapp" target="_blank">
+  💬
+</a>
+</html>
